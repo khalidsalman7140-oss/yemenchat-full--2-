@@ -298,6 +298,54 @@ router.get("/admin/recent-activity", requireAdmin, async (_req: Request, res: Re
   res.json({ recentConvs, recentPayments, recentRatings });
 });
 
+// Projects management
+router.get("/admin/projects", requireAdmin, async (_req: Request, res: Response): Promise<void> => {
+  const list = await db.select().from((await import("@workspace/db")).projects).orderBy(desc((await import("@workspace/db")).projects.createdAt)).limit(500);
+  res.json(list);
+});
+
+router.patch("/admin/projects/:id", requireAdmin, async (req: Request, res: Response): Promise<void> => {
+  const id = parseInt(req.params["id"] as string);
+  const { isPublic } = req.body as { isPublic?: boolean };
+  if (typeof isPublic === "boolean") {
+    await db.update((await import("@workspace/db")).projects).set({ isPublic }).where(eq((await import("@workspace/db")).projects.id, id));
+  }
+  res.json({ success: true });
+});
+
+router.delete("/admin/projects/:id", requireAdmin, async (req: Request, res: Response): Promise<void> => {
+  const id = parseInt(req.params["id"] as string);
+  await db.delete((await import("@workspace/db")).projects).where(eq((await import("@workspace/db")).projects.id, id));
+  res.json({ success: true });
+});
+
+// Agent settings management for projects
+router.get("/admin/projects/:id/agent-settings", requireAdmin, async (req: Request, res: Response): Promise<void> => {
+  const id = parseInt(req.params["id"] as string);
+  const settings = await db.select().from((await import("@workspace/db")).agentSettings).where(eq((await import("@workspace/db")).agentSettings.projectId, id));
+  res.json(settings);
+});
+
+router.post("/admin/projects/:id/agent-settings", requireAdmin, async (req: Request, res: Response): Promise<void> => {
+  const id = parseInt(req.params["id"] as string);
+  const { provider, config, isEnabled } = req.body as { provider: string; config?: string; isEnabled?: boolean };
+  const [row] = await db.insert((await import("@workspace/db")).agentSettings).values({ projectId: id, provider, config: config ?? null, isEnabled: !!isEnabled }).returning();
+  res.status(201).json(row);
+});
+
+router.patch("/admin/agent-settings/:id", requireAdmin, async (req: Request, res: Response): Promise<void> => {
+  const id = parseInt(req.params["id"] as string);
+  const { config, isEnabled } = req.body as { config?: string; isEnabled?: boolean };
+  await db.update((await import("@workspace/db")).agentSettings).set({ ...(config !== undefined ? { config } : {}), ...(isEnabled !== undefined ? { isEnabled } : {}) }).where(eq((await import("@workspace/db")).agentSettings.id, id));
+  res.json({ success: true });
+});
+
+router.delete("/admin/agent-settings/:id", requireAdmin, async (req: Request, res: Response): Promise<void> => {
+  const id = parseInt(req.params["id"] as string);
+  await db.delete((await import("@workspace/db")).agentSettings).where(eq((await import("@workspace/db")).agentSettings.id, id));
+  res.json({ success: true });
+});
+
 router.get("/admin/ads-list", requireAdmin, async (_req: Request, res: Response): Promise<void> => {
   const list = await db.select().from(adsTable).orderBy(desc(adsTable.createdAt)).limit(200);
   res.json(list);

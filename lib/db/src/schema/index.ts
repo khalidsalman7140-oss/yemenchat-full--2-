@@ -9,3 +9,6 @@ export * from "./auditLogs";
 export * from "./agentJobs";
 export * from "./categories";
 export * from "./emailSubscribers";
+export * from "./projects";
+export * from "./projectRatings";
+export * from "./agentSettings";

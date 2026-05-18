@@ -17,6 +17,9 @@ import {
   Info,
   Wrench,
   Presentation,
+  Layers,
+  BookOpen,
+  PlusCircle,
 } from "lucide-react";
 import { useUser, useClerk, Show } from "@clerk/react";
 import {
@@ -247,6 +250,17 @@ export function AppSidebar({ isOpen, setIsOpen, isMobile }: AppSidebarProps) {
 
           {/* 5. الدردشة */}
           {navItem("/chat", <MessageSquare className="w-4 h-4 text-primary" />, "الدردشة")}
+
+          {/* 5b. المشاريع العامة */}
+          {navItem("/all-projects", <Layers className="w-4 h-4 text-violet-400" />, "المشاريع العامة")}
+
+          <Show when="signed-in">
+            {navItem("/my-projects", <User className="w-4 h-4 text-slate-400" />, "مشاريعي")}
+            {navItem("/submit-project", <PlusCircle className="w-4 h-4 text-emerald-400" />, "أرسل مشروع")}
+          </Show>
+
+          {/* 5c. مناقشات المشاريع */}
+          {navItem("/discussions", <BookOpen className="w-4 h-4 text-cyan-400" />, "نقاشات ومراجعات")}
 
           {/* 5b. تصميم مرئي */}
           <Show when="signed-in">

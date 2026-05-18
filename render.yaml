@@ -44,22 +44,8 @@ services:
       - key: AI_INTEGRATIONS_GEMINI_API_KEY
         sync: false
 
-      # ── إعدادات SMTP لإرسال رموز التحقق باسم يمن شات ───────────────
-      - key: EMAIL_SMTP_HOST
-        sync: false
-      - key: EMAIL_SMTP_PORT
-        sync: false
-      - key: EMAIL_SMTP_USER
-        sync: false
-      - key: EMAIL_SMTP_PASS
-        sync: false
-      - key: EMAIL_SMTP_SECURE
-        sync: false
-      - key: EMAIL_FROM
-        value: "Yemen Chat <no-reply@yemenchat.com>"
-
 databases:
-  - name: yemenchat-db
+  - name: yemenchat-db 
     databaseName: yemenchat
     user: yemenchat
     plan: free

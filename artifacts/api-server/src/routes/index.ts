@@ -11,6 +11,7 @@ import bookingsRouter from "./bookings/index.js";
 import sitesRouter from "./sites";
 import convertRouter from "./convert.js";
 import servicesRouter from "./services/index.js";
+import projectsRouter from "./projects";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(bookingsRouter);
 router.use(sitesRouter);
 router.use(convertRouter);
 router.use(servicesRouter);
+router.use(projectsRouter);
 
 export default router;

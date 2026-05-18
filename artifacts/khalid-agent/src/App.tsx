@@ -15,6 +15,11 @@ const Services = lazy(() => import("@/pages/services"));
 const Landing = lazy(() => import("@/pages/landing"));
 const Pricing = lazy(() => import("@/pages/pricing"));
 const AdminPage = lazy(() => import("@/pages/admin"));
+const AllProjectsPage = lazy(() => import("@/pages/all-projects"));
+const MyProjectsPage = lazy(() => import("@/pages/my-projects"));
+const SubmitProjectPage = lazy(() => import("@/pages/submit-project"));
+const DiscussionsPage = lazy(() => import("@/pages/discussions"));
+const ProjectPage = lazy(() => import("@/pages/project"));
 const PaymentRequestPage = lazy(() => import("@/pages/payment-request"));
 const CareerMapPage = lazy(() => import("@/pages/career-map"));
 const GuestChatPage = lazy(() => import("@/pages/guest-chat"));
@@ -235,6 +240,11 @@ function AppRouter() {
                   </>
                 )} />
                 <Route path="/admin" component={AdminPage} />
+                <Route path="/all-projects" component={AllProjectsPage} />
+                <Route path="/my-projects" component={MyProjectsPage} />
+                <Route path="/submit-project" component={SubmitProjectPage} />
+                <Route path="/discussions" component={DiscussionsPage} />
+                <Route path="/project/:id">{(params: { id?: string }) => <ProjectPage />}</Route>
                 <Route path="/hub" component={HubPage} />
                 <Route path="/businesses" component={BusinessHubPage} />
                 <Route path="/lounge" component={MediaLoungePage} />
