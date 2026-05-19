@@ -29,6 +29,7 @@ const HealthPage = lazy(() => import("@/pages/health"));
 const EducationPage = lazy(() => import("@/pages/education"));
 const TransportPage = lazy(() => import("@/pages/transport"));
 const RealEstatePage = lazy(() => import("@/pages/real-estate"));
+const KhalidGate = lazy(() => import("@/pages/khalid-gate"));
 const RestaurantsPage = lazy(() => import("@/pages/restaurants"));
 const EmergencyPage = lazy(() => import("@/pages/emergency"));
 const WebsitePage = lazy(() => import("@/pages/website"));
@@ -223,6 +224,8 @@ function AppRouter() {
                 <Route path="/career-map" component={CareerMapPage} />
                 <Route path="/guest-chat" component={GuestChatPage} />
                 <Route path="/about" component={AboutPage} />
+                <Route path="/khalid-gate" component={KhalidGate} />
+                <Route path="/gate" component={KhalidGate} />
                 <Route path="/vision" component={VisionPage} />
                 <Route path="/health" component={HealthPage} />
                 <Route path="/education" component={EducationPage} />
